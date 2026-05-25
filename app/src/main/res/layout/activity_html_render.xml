@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/colorSurface">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/surface_container"
+            app:title="HTML to Image"
+            app:titleTextColor="@color/secondary"/>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <!-- Landing screen -->
+        <LinearLayout
+            android:id="@+id/llLanding"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="32dp"
+            android:background="?attr/colorSurface">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="How do you want to load HTML?"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                style="?attr/textAppearanceBodyLarge"
+                android:gravity="center"
+                android:layout_marginBottom="32dp"/>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardPickFile"
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="@color/surface_variant"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="6dp"
+                app:strokeColor="@color/primary"
+                app:strokeWidth="1dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="16dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Pick File"
+                        android:textColor="@color/primary"
+                        style="?attr/textAppearanceTitleLarge"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Open an HTML file from storage"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        style="?attr/textAppearanceBodySmall"
+                        android:layout_marginTop="4dp"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardPasteText"
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                app:cardBackgroundColor="@color/surface_variant"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="6dp"
+                app:strokeColor="@color/secondary"
+                app:strokeWidth="1dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="16dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Paste Text"
+                        android:textColor="@color/secondary"
+                        style="?attr/textAppearanceTitleLarge"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Paste raw HTML markup"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        style="?attr/textAppearanceBodySmall"
+                        android:layout_marginTop="4dp"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <!-- Paste editor -->
+        <LinearLayout
+            android:id="@+id/llPasteEditor"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:background="?attr/colorSurface"
+            android:visibility="gone">
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:hint="Paste HTML here..."
+                app:boxStrokeColor="@color/primary"
+                app:hintTextColor="@color/primary">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etPasteHtml"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:textColor="?attr/colorOnSurface"
+                    android:gravity="top|start"
+                    android:inputType="textMultiLine"
+                    android:scrollbars="vertical"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="12dp">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnRenderPaste"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Render"
+                    android:layout_marginEnd="8dp"
+                    app:backgroundTint="@color/primary"
+                    android:textColor="@color/on_primary"/>
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCancelPaste"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Back"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    app:strokeColor="@color/outline"
+                    android:textColor="@color/outline"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Main viewer -->
+        <LinearLayout
+            android:id="@+id/llViewer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <!-- Controls bar -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:background="@color/surface_container"
+                android:padding="10dp">
+
+                <!-- Viewport toggle buttons -->
+                <LinearLayout
+                    android:id="@+id/llViewportControls"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:orientation="horizontal"
+                    android:background="@color/surface_variant"
+                    android:padding="2dp">
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnViewMobile"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:text="Mobile 390px"
+                        style="?attr/textAppearanceLabelSmall"
+                        app:backgroundTint="@color/primary"
+                        android:textColor="@color/on_primary"/>
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnViewDesktop"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:text="Desktop 1280px"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        app:strokeColor="@color/primary"
+                        android:textColor="@color/primary"
+                        android:layout_marginStart="4dp"/>
+                </LinearLayout>
+
+                <!-- Slide navigation -->
+                <LinearLayout
+                    android:id="@+id/llSlideControls"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginStart="16dp"
+                    android:visibility="gone">
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPrevSlide"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Prev"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        app:strokeColor="@color/primary"
+                        android:textColor="@color/primary"
+                        android:minWidth="0dp"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp"/>
+                    <TextView
+                        android:id="@+id/tvSlideCounter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Slide 1 of 1"
+                        android:textColor="?attr/colorOnSurface"
+                        android:gravity="center"
+                        style="?attr/textAppearanceBodyMedium"/>
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnNextSlide"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Next"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        app:strokeColor="@color/primary"
+                        android:textColor="@color/primary"
+                        android:minWidth="0dp"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp"/>
+                </LinearLayout>
+
+                <!-- Auto-Cut button -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAutoCut"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Auto-Cut"
+                    android:layout_marginStart="16dp"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    app:strokeColor="@color/primary"
+                    android:textColor="@color/primary"/>
+
+                <!-- Cuts count -->
+                <TextView
+                    android:id="@+id/tvCutsCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginStart="16dp"
+                    android:text="0 cuts"
+                    android:textColor="?attr/colorOnSurface"
+                    style="?attr/textAppearanceBodyMedium"/>
+            </LinearLayout>
+
+            <!-- Main content area -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:clipChildren="false">
+
+                <!-- WebView container -->
+                <HorizontalScrollView
+                    android:id="@+id/hsvWebView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@color/background">
+
+                    <WebView
+                        android:id="@+id/webView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"/>
+                </HorizontalScrollView>
+
+                <!-- Crop overlay view (added programmatically) -->
+                <FrameLayout
+                    android:id="@+id/frameLayoutOverlay"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clickable="false"/>
+
+                <!-- Nudge buttons -->
+                <LinearLayout
+                    android:id="@+id/llNudgeButtons"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="start|center_vertical"
+                    android:orientation="vertical"
+                    android:padding="8dp">
+
+                    <!-- Start line buttons -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="4dp">
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnStartUp"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:text="S+"
+                            android:contentDescription="Move start line up"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_marginEnd="2dp"/>
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnStartDown"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:text="S-"
+                            android:contentDescription="Move start line down"
+                            style="@style/Widget.Material3.Button.OutlinedButton"/>
+                    </LinearLayout>
+
+                    <!-- End line buttons -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnEndUp"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:text="E+"
+                            android:contentDescription="Move end line up"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_marginEnd="2dp"/>
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnEndDown"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:text="E-"
+                            android:contentDescription="Move end line down"
+                            style="@style/Widget.Material3.Button.OutlinedButton"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </FrameLayout>
+
+            <!-- Filmstrip -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerViewFilmstrip"
+                android:layout_width="match_parent"
+                android:layout_height="90dp"
+                android:background="@color/background"
+                android:orientation="horizontal"
+                android:padding="4dp"/>
+
+            <!-- Export buttons -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp">
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnExportPng"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="PNG"
+                        android:layout_marginEnd="4dp"
+                        app:backgroundTint="@color/primary"
+                        android:textColor="@color/on_primary"/>
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnExportJpg"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="JPG"
+                        android:layout_marginEnd="4dp"
+                        app:backgroundTint="@color/secondary"/>
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnExportAll"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="All Images"
+                        android:layout_marginEnd="4dp"
+                        app:backgroundTint="@color/primary_container"/>
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnExportPdf"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="All PDF"
+                        android:layout_marginEnd="4dp"
+                        app:backgroundTint="@color/tertiary_container"/>
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnShare"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Share"
+                        android:layout_marginEnd="4dp"
+                        app:backgroundTint="@color/secondary_container"/>
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnClearCuts"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Clear"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        app:strokeColor="@color/error"
+                        android:textColor="@color/error"/>
+                </LinearLayout>
+            </HorizontalScrollView>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- CUT FAB -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/btnCut"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="16dp"
+        android:contentDescription="Cut selected region"
+        app:backgroundTint="@color/primary"
+        app:srcCompat="@drawable/ic_cut"
+        app:tint="@color/on_primary"/>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

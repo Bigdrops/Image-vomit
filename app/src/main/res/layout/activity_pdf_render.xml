@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?attr/colorSurface">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/surface_container"
+        app:title="PDF to Image"
+        app:titleTextColor="@color/tertiary"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="12dp"
+        android:background="@color/surface_container">
+        <TextView
+            android:id="@+id/tvPageInfo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="?attr/colorOnSurface"
+            android:gravity="center_vertical"
+            android:text="Page 1"
+            style="?attr/textAppearanceBodyMedium"/>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPrevPage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Prev"
+            android:contentDescription="Previous page"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="4dp"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            app:strokeColor="@color/primary"
+            android:textColor="@color/primary"/>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnNextPage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Next"
+            android:contentDescription="Next page"
+            android:layout_marginEnd="12dp"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            app:strokeColor="@color/primary"
+            android:textColor="@color/primary"/>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnExportPage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Export Page PNG"
+            android:layout_marginEnd="4dp"
+            app:backgroundTint="@color/primary"
+            android:textColor="@color/on_primary"/>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnExportAll"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="All Pages"
+            app:backgroundTint="@color/tertiary"/>
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/pdfView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:scaleType="fitCenter"
+        android:contentDescription="PDF page preview"/>
+</LinearLayout>

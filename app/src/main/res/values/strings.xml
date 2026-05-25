@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Image Vomit</string>
+    <string name="pick_file">Pick File</string>
+    <string name="export_png">Export PNG</string>
+    <string name="export_jpg">Export JPG</string>
+    <string name="share_image">Share Image</string>
+    <string name="csv_table">CSV → Table</string>
+    <string name="html_render">HTML → Image</string>
+    <string name="pdf_render">PDF → Image</string>
+    <string name="title_hint">Enter table title (optional)</string>
+    <string name="saved_to_gallery">Saved to gallery!</string>
+    <string name="export_failed">Export failed</string>
+</resources>

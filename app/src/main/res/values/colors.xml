@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material 3 Primary -->
+    <color name="primary">#00F5D4</color>
+    <color name="on_primary">#003731</color>
+    <color name="primary_container">#004F46</color>
+    <color name="on_primary_container">#6EFFF0</color>
+
+    <!-- Material 3 Secondary -->
+    <color name="secondary">#F72585</color>
+    <color name="on_secondary">#FFFFFF</color>
+    <color name="secondary_container">#5C1137</color>
+    <color name="on_secondary_container">#FFD9E4</color>
+
+    <!-- Material 3 Tertiary -->
+    <color name="tertiary">#FFB703</color>
+    <color name="on_tertiary">#3F2E00</color>
+    <color name="tertiary_container">#5C4300</color>
+    <color name="on_tertiary_container">#FFDF9B</color>
+
+    <!-- Material 3 Surface -->
+    <color name="surface">#0D0D1A</color>
+    <color name="on_surface">#E6E1E5</color>
+    <color name="surface_variant">#1A1A2E</color>
+    <color name="on_surface_variant">#CAC4D0</color>
+    <color name="surface_container">#111122</color>
+    <color name="surface_container_high">#1E1E33</color>
+
+    <!-- Material 3 Outline -->
+    <color name="outline">#938F99</color>
+    <color name="outline_variant">#49454F</color>
+
+    <!-- Material 3 Error -->
+    <color name="error">#CF6679</color>
+    <color name="on_error">#601410</color>
+
+    <!-- Material 3 Background -->
+    <color name="background">#0D0D0D</color>
+    <color name="on_background">#E6E1E5</color>
+
+    <!-- Legacy compat -->
+    <color name="accent">#00F5D4</color>
+    <color name="accent2">#F72585</color>
+    <color name="primary_variant">#1A1A2E</color>
+    <color name="white">#FFFFFF</color>
+</resources>
